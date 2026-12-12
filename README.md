@@ -80,6 +80,7 @@ Creates a new player.
   - `class` – required, string  
   - `level` – required, integer  
   - `affinity` – required, string  
+
 - Responses:
   - `201 Created` – returns the created player with server-assigned `id`
   - `400 Bad Request` – invalid input, JSON shape:
@@ -96,6 +97,7 @@ Creates a new player.
 Replaces an existing player with new data.
 
 - Expects the same JSON shape as `POST` (full player object, without `id`).
+
 - Responses:
   - `200 OK` – returns the updated player
   - `400 Bad Request` – invalid body (same error JSON as above)
@@ -112,3 +114,29 @@ Deletes a player.
 
 - Data is stored in memory only. Restarting the server resets the players list.
 - Player IDs are assigned by the server; clients should not send their own IDs.
+
+## Error Responses
+
+This API uses a consistent JSON error envelope for failures:
+
+```json
+{
+  "error": "Invalid input",
+  "message": "level must be an integer"
+}
+
+## API Documentation (Swagger)
+
+This project uses Swagger UI for interactive API docs.
+
+- Start the server:
+
+  ```bash
+  python app.py
+  ```
+
+- Open Swagger UI in your browser:
+
+  - `http://localhost:5000/docs/`
+
+From there you can try all **/players** CRUD endpoints directly in the browser using the **"Try it out"** button.
